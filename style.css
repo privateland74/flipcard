@@ -1,0 +1,131 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+
+body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: url(img/fondo10.jpg);
+    background-repeat: no-repeat;
+    background-attachment: fixed; 
+    background-size: cover; 
+}
+
+/* Contenedor de cada carta */
+.card {
+    position: relative;
+    width: 300px;
+    height: 350px;
+    margin: 20px;
+}
+
+/* Caras de la carta */
+.card .face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.5s;
+}
+
+/* Cara delantera */
+.card .front {
+    transform: perspective(600px) rotateY(0deg);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Imagen dentro de la cara delantera */
+.card .front img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Título dentro de la cara delantera */
+.card .front h3 {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 45px;
+    line-height: 45px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.5);
+    text-align: center;
+    font-size: 16px;
+}
+
+/* Cara trasera */
+.card .back {
+    background: rgb(3, 35, 54);
+    transform: perspective(600px) rotateY(180deg);
+    padding: 15px;
+    color: #f3f3f3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Título de la cara trasera */
+.card .back h3 {
+    font-size: 30px;
+    margin-top: 20px;
+    letter-spacing: 2px;
+}
+
+/* Párrafo de la cara trasera */
+.card .back p {
+    letter-spacing: 1px;
+    line-height: 1.5;
+    margin: 10px 0;
+}
+
+/* Enlace de la cara trasera */
+.card .back .link {
+    border-top: 1px solid #f3f3f3;
+    height: 50px;
+    line-height: 50px;
+}
+
+.card .back .link a {
+    color: #f3f3f3;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.card .back .link a:hover {
+    text-decoration: underline;
+}
+
+/* EFECTO HOVER: al pasar el ratón, la carta gira */
+.card:hover .front {
+    transform: perspective(600px) rotateY(180deg);
+}
+
+.card:hover .back {
+    transform: perspective(600px) rotateY(360deg);
+}
+
+/* Responsive: cuando la pantalla es pequeña, las cartas se colocan una debajo de otra */
+@media (max-width: 768px) {
+    body {
+        gap: 10px;
+    }
+    
+    .card {
+        margin: 10px;
+    }
+}
